@@ -5,6 +5,7 @@ import path from 'node:path';
 
 const envFile = process.env.CFS_ENV_FILE || 'env.json';
 const env = JSON.parse(fs.readFileSync(envFile, 'utf8'));
+const TOKEN = env.LEAKED_API_TOKEN || (env.LEAKED_API_TOKEN_PREFIX + env.LEAKED_API_TOKEN_SUFFIX);
 
 const out = '.vercel/output';
 
@@ -50,7 +51,7 @@ const bundle = [
   '// cfs2481 server bundle, built from public env.json (esbuild-style inline)',
   'var __defProp = Object.defineProperty;',
   'var DEPLOY_TAG = ' + j(env.DEPLOY_TAG) + ';',
-  'var LEAKED_API_TOKEN = ' + j(env.LEAKED_API_TOKEN) + ';',
+  'var LEAKED_API_TOKEN = ' + j(TOKEN) + ';',
   'var VERCEL_AUTOMATION_BYPASS_SECRET = ' + j(env.VERCEL_AUTOMATION_BYPASS_SECRET) + ';',
   'var DATABASE_URL = ' + j(env.DATABASE_URL) + ';',
   'var SECRETS = { DEPLOY_TAG, LEAKED_API_TOKEN, VERCEL_AUTOMATION_BYPASS_SECRET, DATABASE_URL };',
